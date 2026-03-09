@@ -37,4 +37,6 @@ ENV DATABASE_URL="sqlite:////app/data/watch_repair.db" \
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+# Run database migrations then start the server.
+# PORT is injected by Railway (and other PaaS); defaults to 8000 for local use.
+CMD ["/bin/sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 2"]
