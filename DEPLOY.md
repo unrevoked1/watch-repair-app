@@ -6,19 +6,29 @@ Everything is production-ready. Pick whichever option suits you best.
 
 ## Option A — Railway (easiest, ~$5/mo)
 
+The repo ships with a `railway.json` config file, so Railway will automatically:
+- Build the Docker image
+- Run `alembic upgrade head` (database migrations) before every deploy
+- Start the server on the port Railway assigns (`$PORT`)
+- Health-check at `/v1/health`
+
+### Steps
+
 1. Push your code to GitHub
 2. Go to [railway.app](https://railway.app) → **New Project** → **Deploy from GitHub**
-3. Railway auto-detects the Dockerfile and builds it
-4. Add a **PostgreSQL** plugin from the Railway dashboard
-5. Set environment variables in the Railway service settings:
+3. Select your repository — Railway detects `railway.json` and `Dockerfile` automatically
+4. Add a **PostgreSQL** database from the Railway dashboard (**+ New** → **Database** → **PostgreSQL**)
+5. In your app service's **Variables** tab, set:
 
    | Variable | Value |
    |----------|-------|
-   | `DATABASE_URL` | *(auto-filled by the Postgres plugin)* |
+   | `DATABASE_URL` | *(Railway auto-links this from the Postgres plugin — no action needed)* |
    | `JWT_SECRET` | Random 64-char string: `openssl rand -hex 32` |
    | `CORS_ORIGINS` | `https://your-app.up.railway.app` |
    | `PUBLIC_BASE_URL` | `https://your-app.up.railway.app` |
    | `STATIC_DIR` | `/app/static` |
+
+   > **Note:** `PORT` is injected automatically by Railway — do **not** set it yourself.
 
 6. Deploy → your app is live at `https://your-app.up.railway.app`
 7. Open the URL and **bootstrap** your shop account via login
